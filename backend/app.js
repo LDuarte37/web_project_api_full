@@ -1,6 +1,5 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const { errors } = require('celebrate');
 const cors = require('cors');
 
 const usersRouter = require('./routes/users');
@@ -44,8 +43,6 @@ app.use((req, res, next) => {
 });
 
 app.use(errorLogger);
-
-app.use(errors());
 
 app.use(errorHandler);
 
