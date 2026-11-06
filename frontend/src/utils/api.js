@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "./config.js";
+
 class Api {
   constructor({ baseUrl }) {
     this._baseUrl = baseUrl;
@@ -94,7 +96,7 @@ class Api {
 }
 
 const api = new Api({
-  baseUrl: "http://localhost:3000",
+  baseUrl: API_BASE_URL,
 });
 
 export default api;

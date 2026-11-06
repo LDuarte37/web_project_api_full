@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000";
+import { API_BASE_URL } from "./config.js";
 
 function checkResponse(res) {
   if (res.ok) {
@@ -9,7 +9,7 @@ function checkResponse(res) {
 }
 
 export function register(email, password) {
-  return fetch(`${BASE_URL}/signup`, {
+  return fetch(`${API_BASE_URL}/signup`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -22,7 +22,7 @@ export function register(email, password) {
 }
 
 export function authorize(email, password) {
-  return fetch(`${BASE_URL}/signin`, {
+  return fetch(`${API_BASE_URL}/signin`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -35,7 +35,7 @@ export function authorize(email, password) {
 }
 
 export function checkToken(token) {
-  return fetch(`${BASE_URL}/users/me`, {
+  return fetch(`${API_BASE_URL}/users/me`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

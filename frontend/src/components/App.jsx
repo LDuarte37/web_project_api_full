@@ -19,6 +19,7 @@ function App() {
   const [popup, setPopup] = useState(null);
 
   const [cards, setCards] = useState([]);
+  const [cardToDelete, setCardToDelete] = useState(null);
 
   const [isInfoTooltipOpen, setIsInfoTooltipOpen] = useState(false);
   const [isRegisterSuccess, setIsRegisterSuccess] = useState(false);
@@ -36,6 +37,7 @@ function App() {
 
   function handleClosePopup() {
     setPopup(null);
+    setCardToDelete(null);
   }
 
   function handleAddPlaceSubmit(data) {
@@ -104,13 +106,13 @@ function App() {
       });
   }, []);
 
-async function handleCardLike(card) {
-  const isLiked = card.likes?.some(
-    (like) => (like?._id || like) === currentUser._id,
-  );
+  async function handleCardLike(card) {
+    const isLiked = card.likes?.some(
+      (like) => (like?._id || like) === currentUser._id,
+    );
 
-  await api
-    .changeLikeCardStatus(card._id, !isLiked)
+    await api
+      .changeLikeCardStatus(card._id, !isLiked)
       .then((newCard) => {
         setCards((state) =>
           state.map((currentCard) =>
@@ -121,15 +123,31 @@ async function handleCardLike(card) {
       .catch((error) => console.error(error));
   }
 
-  async function handleCardDelete(card) {
-    await api
-      .deleteCard(card._id)
+  function handleCardDelete(card) {
+    setCardToDelete(card);
+
+    handleOpenPopup({
+      title: "¿Estás seguro?",
+      type: "confirm-delete",
+    });
+  }
+
+  function handleConfirmDelete() {
+    if (!cardToDelete) return;
+
+    api
+      .deleteCard(cardToDelete._id)
       .then(() => {
         setCards((state) =>
-          state.filter((currentCard) => currentCard._id !== card._id),
+          state.filter((currentCard) => currentCard._id !== cardToDelete._id),
         );
+
+        setCardToDelete(null);
+        handleClosePopup();
       })
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        console.error("Error al eliminar la tarjeta:", error);
+      });
   }
 
   function handleUpdateUser(data) {
@@ -229,6 +247,7 @@ async function handleCardLike(card) {
                     cards={cards}
                     onCardLike={handleCardLike}
                     onCardDelete={handleCardDelete}
+                    onConfirmDelete={handleConfirmDelete}
                     onAddPlaceSubmit={handleAddPlaceSubmit}
                   />
                   <Footer />

@@ -8,6 +8,20 @@ const requestLogger = expressWinston.logger({
     }),
   ],
   format: winston.format.json(),
+  requestWhitelist: [
+    'method',
+    'url',
+    'originalUrl',
+    'httpVersion',
+  ],
+  responseWhitelist: [
+    'statusCode',
+  ],
+  headerBlacklist: [
+    'authorization',
+    'cookie',
+    'proxy-authorization',
+  ],
 });
 
 const errorLogger = expressWinston.errorLogger({
@@ -17,6 +31,11 @@ const errorLogger = expressWinston.errorLogger({
     }),
   ],
   format: winston.format.json(),
+  headerBlacklist: [
+    'authorization',
+    'cookie',
+    'proxy-authorization',
+  ],
 });
 
 module.exports = {

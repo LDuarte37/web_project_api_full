@@ -16,6 +16,7 @@ function Main({
   cards,
   onCardLike,
   onCardDelete,
+  onConfirmDelete,
   onAddPlaceSubmit,
 }) {
   const { currentUser } = useContext(CurrentUserContext);
@@ -97,7 +98,17 @@ function Main({
 
       {popup && (
         <Popup onClose={onClosePopup} title={popup.title}>
-          {popup.children}
+          {popup.type === "confirm-delete" ? (
+            <button
+              type="button"
+              className="popup__button"
+              onClick={onConfirmDelete}
+            >
+              Sí
+            </button>
+          ) : (
+            popup.children
+          )}
         </Popup>
       )}
     </main>

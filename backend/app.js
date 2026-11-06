@@ -7,14 +7,8 @@ const cardsRouter = require('./routes/cards');
 const { createUser, login } = require('./controllers/users');
 const auth = require('./middlewares/auth');
 const errorHandler = require('./middlewares/error-handler');
-const {
-  validateSignup,
-  validateSignin,
-} = require('./middlewares/validation');
-const {
-  requestLogger,
-  errorLogger,
-} = require('./middlewares/logger');
+const { validateSignup, validateSignin } = require('./middlewares/validation');
+const { requestLogger, errorLogger } = require('./middlewares/logger');
 
 const { PORT = 3000 } = process.env;
 
@@ -22,11 +16,17 @@ mongoose.connect('mongodb://localhost:27017/aroundb');
 
 const app = express();
 
-app.use(express.json());
+app.use(requestLogger);
 
 app.use(cors());
 
-app.use(requestLogger);
+app.use(express.json());
+
+app.get('/crash-test', () => {
+  setTimeout(() => {
+    throw new Error('El servidor va a caer');
+  }, 0);
+});
 
 app.post('/signin', validateSignin, login);
 app.post('/signup', validateSignup, createUser);
