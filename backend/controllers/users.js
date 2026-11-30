@@ -136,7 +136,7 @@ module.exports.updateProfile = (req, res, next) => {
     req.user._id,
     { name, about },
     {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     },
   )
@@ -166,7 +166,7 @@ module.exports.updateAvatar = (req, res, next) => {
     req.user._id,
     { avatar },
     {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     },
   )
