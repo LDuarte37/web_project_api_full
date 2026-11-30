@@ -18,9 +18,11 @@ La aplicación está desplegada en Google Cloud y utiliza HTTPS para proteger la
 
 **Registro:** https://136-116-118-168.sslip.io/signup
 
-**API REST:** https://136-116-118-168.sslip.io/api/
+**API REST:** https://api.136-116-118-168.sslip.io/
 
-La API se encuentra disponible mediante el prefijo `/api`, que nginx redirige internamente al backend Express.
+El frontend y el backend están publicados mediante HTTPS.
+
+La API cuenta con un subdominio independiente. Por compatibilidad, el frontend también puede comunicarse mediante el prefijo `/api` del dominio principal, que nginx redirige internamente hacia Express.
 
 ## Tecnologías utilizadas
 
